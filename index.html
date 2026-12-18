@@ -169,8 +169,9 @@ async function submitAttendance(){
       }else if(error.code === "23514"){
         message.textContent = "입력한 내용을 다시 확인해 줘.";
       }else{
-        message.textContent = "제출에 실패했어. 잠시 후 다시 시도해 줘.";
-        console.error(error);
+  message.textContent = "오류: " + error.message + " (코드: " + error.code + ")";
+  console.error(error);
+}
       }
       return;
     }
