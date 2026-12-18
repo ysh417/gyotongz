@@ -98,7 +98,7 @@ textarea{min-height:80px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://vbbpeslkvgfnakyykizr.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://vbbpeslkvgfnakyykizr.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1FixdlPiL20S62-FwM9MFw_DZaKZKfG";
 
 const db = window.supabase.createClient(
@@ -146,8 +146,7 @@ async function submitAttendance(){
     return;
   }
 
-  if(SUPABASE_URL === "https://vbbpeslkvgfnakyykizr.supabase.co/rest/v1/"
-     SUPABASE_PUBLISHABLE_KEY === "sb_publishable_1FixdlPiL20S62-FwM9MFw_DZaKZKfG"){
+  if(!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY){
     message.textContent = "Supabase 연결 정보를 먼저 입력해야 해.";
     return;
   }
